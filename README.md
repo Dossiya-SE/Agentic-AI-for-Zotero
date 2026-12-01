@@ -1,5 +1,11 @@
 # Agentic AI for Zotero Skill Package
 
+## Scientific abstract
+
+**Scope and maturity:** Scientific research automation · governed skill package.
+
+Packages evidence extraction, provenance, annotation-role classification, mutation planning, readback, and idempotency controls for Zotero workflows. It includes machine-readable governance and correction gates derived from the Frozen-37 review process. Production mutation remains disabled until the required evidence, geometry, and quality gates pass.
+
 This package converts the complete Frozen-37 Zotero engineering process into a reusable skill for future Zotero automation projects.\n\n<p align="center"><img src="assets/zotero-governed-mutation.svg" width="100%" alt="Fail-closed evidence-to-Zotero mutation architecture" /></p>
 
 ## Files
