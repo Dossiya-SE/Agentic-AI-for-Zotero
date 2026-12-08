@@ -1,0 +1,54 @@
+name: Static evidence governance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check evidence authority without Zotero access
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          def load(path):
+              return json.loads(Path(path).read_text(encoding="utf-8"))
+
+          manifest = load("MANIFEST.json")
+          weakness = load("WEAKNESS_REGISTER.json")
+          state = load("STATE_MACHINE.json")
+          for key in ("files", "mandatory_governance_extensions", "additional_governance_files"):
+              paths = manifest[key]
+              assert len(paths) == len(set(paths)), key
+              for filename in paths:
+                  path = Path(filename)
+                  assert path.is_file() and path.stat().st_size > 0, filename
+                  if path.suffix == ".json":
+                      load(filename)
+          expected = {"NUS-172", "NUS-18", "NUS-15", "NUS-187", "NUS-48", "NUS-59", "NUS-191"}
+          assert set(weakness["paper_readiness"]) == expected
+          assert all(p["write_enabled"] is False for p in weakness["paper_readiness"].values())
+          assert {w["id"] for w in weakness["global_weaknesses"]} == {f"W{i:02d}" for i in range(1, 25)}
+          assert len(weakness["global_weaknesses"]) == 24
+          assert set(weakness["fail_closed_blockers"]) == set(state["blocking_conditions"])
+          assert set(weakness["canonical_evidence_states"]) == set(state["evidence_terminal_states"])
+          states = set(state["states"])
+          edges = state["transitions"]
+          assert all(t["from"] in states and t["to"] in states and t["requires"] for t in edges)
+          auth = "MUTATION_AUTHORIZED_SINGLE_USE"
+          tx = "TRANSACTION_IN_PROGRESS"
+          assert [t["from"] for t in edges if t["to"] == tx] == [auth]
+          auth_edges = [t for t in edges if t["to"] == auth]
+          assert len(auth_edges) == 1 and auth_edges[0]["from"] == "PREMUTATION_CERTIFIED"
+          assert "explicit hash-bound mutation authorization" in auth_edges[0]["requires"]
+          assert manifest["production_writer_rule"].startswith("DISABLED_")
+          print("Static governance: 7/7 write permissions disabled, 24 weaknesses, manifest and authorization gates consistent. No live Zotero operation.")
+          PY
