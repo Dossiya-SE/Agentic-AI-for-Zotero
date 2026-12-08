@@ -1,61 +1,22 @@
-# Agentic AI for Zotero Skill Package
+# Agentic AI for Zotero
 
-## Scientific abstract
+A research automation package for scientific evidence extraction, source provenance, annotation classification, validated update planning and verification of saved Zotero changes. The package incorporates safeguards developed during the Frozen-37 review.
 
-**Scope and maturity:** Scientific research automation · governed skill package.
+## Usage
 
-Packages evidence extraction, provenance, annotation-role classification, mutation planning, readback, and idempotency controls for Zotero workflows. It includes machine-readable governance and correction gates derived from the Frozen-37 review process. Production mutation remains disabled until the required evidence, geometry, and quality gates pass.
+Start with [SKILL.md](SKILL.md) and the [quick reference](QUICK_REFERENCE.md). The [correction contract](ZOTERO_AGENTIC_WEAKNESS_CORRECTIVE_ACTION_CONTRACT.md) and [weakness register](WEAKNESS_REGISTER.json) are mandatory before any live annotation update.
 
-## Files
+## Validation and safety
 
-- `SKILL.md` — governing skill and full reusable architecture.
-- `ZOTERO_AGENTIC_WEAKNESS_CORRECTIVE_ACTION_CONTRACT.md` — **mandatory weakness-and-correction contract**. Defines W01–W24, paper-specific Core-7 weaknesses, exact corrective actions, fail-closed blockers, readiness states, and the required path to a canonical Gold Zotero target.
-- `WEAKNESS_REGISTER.json` — machine-readable weakness register and Core-7 write-readiness controls.
-- `ERROR_FAIL_WIN_TAXONOMY.json` — machine-readable failure/win taxonomy.
-- `STATE_MACHINE.json` — governance state transitions.
-- `TEST_GATES.md` — reusable validation gates.
-- `TEACHING_PLAYBOOK.md` — learning curriculum and mastery rubric.
-- `NUS_FROZEN37_CASEBOOK.md` — real incidents and lessons.
-- `PROMPT_LIBRARY.md` — prompts for future Agentic Zotero tasks.
-- `QUICK_REFERENCE.md` — compact field guide.
-- `MANIFEST.json` — package inventory and provenance metadata.
+Production annotation updates remain disabled until all seven outstanding papers satisfy the required evidence, geometry and quality checks. The register records paper-specific requirements; do not substitute a preliminary inventory for a verified annotation target.
 
-## Mandatory governance rule
+Validate source provenance, scientific role, units, duplicate handling, PDF identity and native annotation geometry. Back up the target, verify saved changes, and check second-run idempotency. Unresolved conflicts or source inconsistencies block updates.
 
-The production Zotero writer must **not** treat an additive evidence inventory such as V17 as the final mutation target.
+## Documentation
 
-Required architecture:
+- [Test gates](TEST_GATES.md) and [state transitions](STATE_MACHINE.json).
+- [Frozen-37 casebook](NUS_FROZEN37_CASEBOOK.md) and [error taxonomy](ERROR_FAIL_WIN_TAXONOMY.json).
+- [Teaching playbook](TEACHING_PLAYBOOK.md) and [prompt library](PROMPT_LIBRARY.md).
+- [Package manifest](MANIFEST.json).
 
-```text
-Full paper
-→ scientific adjudication
-→ canonical evidence
-→ Gold/ledger/context/conflict separation
-→ native geometry proof
-→ validated mutation plan
-→ backup
-→ paper-atomic Zotero mutation
-→ readback
-→ independent audit
-→ second-run idempotency
-```
-
-The agent must fail closed on unresolved focality, role, provenance, units, author conflicts, duplicates, mixed-role geometry, missing `generated_by`, missing `consumed_by` for INPUT, missing native geometry, PDF-hash mismatch, or live Zotero state drift.
-
-## Core-7 production status
-
-The machine-readable authority is `WEAKNESS_REGISTER.json`. At the current governance stage, production mutation remains disabled until the seven papers reach `GOLD_FROZEN + GEOMETRY_FROZEN + QA_PASS`.
-
-In particular:
-
-- NUS-172 — canonicalization, semantic deduplication, decision-scope and Si-conflict control required.
-- NUS-18 — geometry and duplicate/mixed-surface review required.
-- NUS-15 — characterization pruning, decision subtypes, SDG-link status and provenance refinement required.
-- NUS-187 — mixed-surface segmentation, provenance and Eq. (22) integrated-transformation control required.
-- NUS-48 — author-conflict handling, Table 3 final-role resolution, RSM boundary and dual-optimum separation required.
-- NUS-59 — full re-extraction required.
-- NUS-191 — full re-extraction required; current sparse historical evidence is not production authority.
-
-## Intended use
-
-Use `SKILL.md` as the main system/playbook instruction, but apply the weakness contract and machine register as **mandatory governance extensions** before any annotation mutation. Use the casebook for diagnosing failures. Use the state machine and test gates to decide whether an operation is permitted.
+The package describes and controls a research workflow; it does not establish production readiness or independent scientific validation.
