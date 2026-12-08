@@ -18,7 +18,7 @@ Packages evidence extraction, provenance, annotation-role classification, mutati
 - `NUS_FROZEN37_CASEBOOK.md` — real incidents and lessons.
 - `PROMPT_LIBRARY.md` — prompts for future Agentic Zotero tasks.
 - `QUICK_REFERENCE.md` — compact field guide.
-- `MANIFEST.json` — package inventory and provenance metadata.
+- `MANIFEST.json` — core distribution inventory, additional governance files and historical provenance; not a current byte-level integrity certificate.
 
 ## Mandatory governance rule
 
@@ -44,7 +44,7 @@ The agent must fail closed on unresolved focality, role, provenance, units, auth
 
 ## Core-7 production status
 
-The machine-readable authority is `WEAKNESS_REGISTER.json`. At the current governance stage, production mutation remains disabled until the seven papers reach `GOLD_FROZEN + GEOMETRY_FROZEN + QA_PASS`.
+The machine-readable authority is `WEAKNESS_REGISTER.json`. The static repository workflow checks the manifest, seven disabled paper permissions, blocker consistency and authorization-state reachability. These checks do not certify PDF extraction, native geometry, live mutation or paper-level QA. At the current governance stage, production mutation remains disabled until the seven papers reach `GOLD_FROZEN + GEOMETRY_FROZEN + QA_PASS`.
 
 In particular:
 
