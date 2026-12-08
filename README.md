@@ -6,8 +6,6 @@
 
 Packages evidence extraction, provenance, annotation-role classification, mutation planning, readback, and idempotency controls for Zotero workflows. It includes machine-readable governance and correction gates derived from the Frozen-37 review process. Production mutation remains disabled until the required evidence, geometry, and quality gates pass.
 
-This package converts the complete Frozen-37 Zotero engineering process into a reusable skill for future Zotero automation projects.\n\n<p align="center"><img src="assets/zotero-governed-mutation.svg" width="100%" alt="Fail-closed evidence-to-Zotero mutation architecture" /></p>
-
 ## Files
 
 - `SKILL.md` — governing skill and full reusable architecture.
@@ -61,5 +59,3 @@ In particular:
 ## Intended use
 
 Use `SKILL.md` as the main system/playbook instruction, but apply the weakness contract and machine register as **mandatory governance extensions** before any annotation mutation. Use the casebook for diagnosing failures. Use the state machine and test gates to decide whether an operation is permitted.
-
-The package intentionally teaches the agent to recognize both **wins** and **failures**, and now additionally requires explicit correction of known scientific-annotation weaknesses before live Zotero writes.
