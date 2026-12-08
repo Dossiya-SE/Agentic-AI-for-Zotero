@@ -52,5 +52,13 @@
     "single_use_authorization",
     "postwrite_idempotency"
   ],
-  "production_writer_rule": "DISABLED_UNTIL_ALL_TARGET_PAPERS_GOLD_FROZEN_GEOMETRY_FROZEN_QA_PASS"
+  "production_writer_rule": "DISABLED_UNTIL_ALL_TARGET_PAPERS_GOLD_FROZEN_GEOMETRY_FROZEN_QA_PASS",
+  "inventory_scope": "Core version 1.1.0 distribution files only; not a complete repository inventory. The archived-source hashes identify the historical source and do not certify current repository bytes.",
+  "additional_governance_files": [
+    "NUS_E2D_AUDIT_METHOD_V1.md",
+    "NUS_E2D_AUDIT_SCHEMA_V1.json",
+    "NUS_E2D_REGRESSION_CASES_V1.json",
+    "NUS_SIMPLE_SHEET_DESIGN_STANDARD_V1.md",
+    "NUS_SIMPLE_SHEET_LAYOUT_SCHEMA_V1.json"
+  ]
 }
